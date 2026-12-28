@@ -1,6 +1,6 @@
 // Paste each D1 Database ID into d1DatabaseId. Server-only: never expose this file.
 export const CLOUDFLARE_CONFIG = {
-  accountId: "YOUR_CLOUDFLARE_ACCOUNT_ID_HERE",
+  accountId: "d0137ad2e99db12d9803fa17322ec637",
   apiToken: "YOUR_CLOUDFLARE_API_TOKEN_HERE",
 };
 
