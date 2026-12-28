@@ -404,7 +404,7 @@ export const CONSTITUENCY_DATABASES = {
     "নোয়াখালী": [
       { seatNo: "268", seatName: "নোয়াখালী-১", dbFile: "seat-268.db", d1DatabaseId: "" },
       { seatNo: "269", seatName: "নোয়াখালী-২", dbFile: "seat-269.db", d1DatabaseId: "" },
-      { seatNo: "270", seatName: "নোয়াখালী-৩", dbFile: "seat-270.db", d1DatabaseId: "" },
+      { seatNo: "270", seatName: "নোয়াখালী-৩", dbFile: "seat-270.db", d1DatabaseId: "dc8a66ee-6e71-4f0a-af8f-fb6f96ad5646" },
       { seatNo: "271", seatName: "নোয়াখালী-৪", dbFile: "seat-271.db", d1DatabaseId: "" },
       { seatNo: "272", seatName: "নোয়াখালী-৫", dbFile: "seat-272.db", d1DatabaseId: "" },
       { seatNo: "273", seatName: "নোয়াখালী-৬", dbFile: "seat-273.db", d1DatabaseId: "" }
