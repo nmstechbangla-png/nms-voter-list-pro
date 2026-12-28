@@ -1,0 +1,5 @@
+<!doctype html><html lang="bn" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NMS Voter List Pro</title><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head>
+<body class="gate"><form class="glass" id="f"><h2>NMS Voter List Pro</h2><p>NMS Tech Bangla</p>
+<input name="username" placeholder="Username" autocomplete="username" required><input name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+<button class="primary">Sign in</button><p id="e" role="alert"></p></form>
+<script>document.documentElement.dataset.theme=localStorage.theme||"dark";f.onsubmit=async(ev)=>{ev.preventDefault();const r=await fetch("/api/login",{method:"POST",body:JSON.stringify(Object.fromEntries(new FormData(f)))});if(r.ok)location.reload();else e.textContent=(await r.json()).error}</script></body></html>
