@@ -122,7 +122,7 @@ async function run(append) {
     if (!r.ok) return ($("#status").textContent = d.error);
     $("#results").append(...d.rows.map(card));
     offset += d.rows.length; $("#more").hidden = !d.more;
-    $("#status").textContent = offset ? `${offset} জন দেখানো হচ্ছে। Found in ${((performance.now() - start) / 1000).toFixed(2)}s via Edge D1` : "কোনো ভোটার পাওয়া যায়নি। বানান বা ফিল্টার বদলে দেখুন।";
+    $("#status").textContent = offset ? `${offset} জন দেখানো হচ্ছে। Found in ${((performance.now() - start) / 1000).toFixed(2)}s via Edge JSON` : "কোনো ভোটার পাওয়া যায়নি। বানান বা ফিল্টার বদলে দেখুন।";
   } catch { $("#status").textContent = "সংযোগ পাওয়া যায়নি। আবার চেষ্টা করুন।"; }
 }
 $("#form").onsubmit = (e) => {

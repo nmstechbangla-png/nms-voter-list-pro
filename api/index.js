@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { checkLogin, cookie, isAuthed } from "../lib/auth.js";
+import { checkLogin, cookie, isAuthed, unsafe } from "../lib/auth.js";
 import { locations, search } from "../lib/search.js";
 const file = (n) => fs.readFileSync(path.join(process.cwd(), "private", n));
 const fails = new Map();
@@ -26,6 +26,7 @@ export default async function handler(req, res) {
       const f = fails.get(ip) || { n: 0, t: Date.now() };
       if (Date.now() - f.t > 9e5) Object.assign(f, { n: 0, t: Date.now() });
       if (f.n >= 8) return send(429, { error: "Too many attempts. Try again in 15 minutes." });
+      if (unsafe()) return send(503, { error: "Vercel-এ ADMIN_PASSWORD ও DATA_KEY (২০+ অক্ষর) সেট করে Redeploy করুন।" });
       const { username, password } = await body(req);
       if (!checkLogin(username, password)) { f.n++; fails.set(ip, f); return send(401, { error: "Wrong username or password." }); }
       fails.delete(ip); res.setHeader("Set-Cookie", cookie()); return send(200, { ok: true });
