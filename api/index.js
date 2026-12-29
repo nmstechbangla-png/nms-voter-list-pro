@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { checkLogin, cookie, isAuthed, unsafe } from "../lib/auth.js";
+import { checkLogin, cookie, isAuthed } from "../lib/auth.js";
 import { locations, search } from "../lib/search.js";
 const file = (n) => fs.readFileSync(path.join(process.cwd(), "private", n));
 const fails = new Map();
@@ -26,15 +26,16 @@ export default async function handler(req, res) {
       const f = fails.get(ip) || { n: 0, t: Date.now() };
       if (Date.now() - f.t > 9e5) Object.assign(f, { n: 0, t: Date.now() });
       if (f.n >= 8) return send(429, { error: "Too many attempts. Try again in 15 minutes." });
-      if (unsafe()) return send(503, { error: "Vercel-এ ADMIN_PASSWORD ও DATA_KEY (২০+ অক্ষর) সেট করে Redeploy করুন।" });
       const { username, password } = await body(req);
-      if (!checkLogin(username, password)) { f.n++; fails.set(ip, f); return send(401, { error: "Wrong username or password." }); }
-      fails.delete(ip); res.setHeader("Set-Cookie", cookie()); return send(200, { ok: true });
+      const key = checkLogin(username, password);
+      if (!key) { f.n++; fails.set(ip, f); return send(401, { error: "Wrong username or password." }); }
+      fails.delete(ip); res.setHeader("Set-Cookie", cookie(key)); return send(200, { ok: true });
     }
-    if (!isAuthed(req)) return p.startsWith("api/") ? send(401, { error: "Sign in required" }) : send(200, file("login.html"), "text/html");
-    if (p === "api/logout" && req.method === "POST") { res.setHeader("Set-Cookie", cookie(true)); return send(200, { ok: true }); }
+    const key = isAuthed(req);
+    if (!key) return p.startsWith("api/") ? send(401, { error: "Sign in required" }) : send(200, file("login.html"), "text/html");
+    if (p === "api/logout" && req.method === "POST") { res.setHeader("Set-Cookie", cookie()); return send(200, { ok: true }); }
     if (p === "api/locations") return send(200, locations());
-    if (p === "api/search" && req.method === "POST") return send(200, await search(await body(req)));
+    if (p === "api/search" && req.method === "POST") return send(200, await search(await body(req), key));
     if (p === "app.js") return send(200, file(p), "text/javascript");
     if (p === "" || p === "index.html") return send(200, file("index.html"), "text/html");
     send(404, { error: "Not found" });
