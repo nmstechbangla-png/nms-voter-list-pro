@@ -3,7 +3,7 @@
 // পাসওয়ার্ড বদলাতে চালান: node password.js "নতুন-পাসওয়ার্ড"
 // ==========================================
 export const USERNAME = "nmsadmin";
-export const PASSWORD_SALT = "9b20952f54f7f9002bdc68186ee6a16c";
-export const PASSWORD_CHECK = "0858d9374342319acbe142a78f70441b0131edf9cf56a784e9591ffb99e6c6cf";
+export const PASSWORD_SALT = "98c2a13b6256aa27da26f4ed2a482871";
+export const PASSWORD_CHECK = "a21470233490dc2d8ed939e5936a8532c5053bd9cd84dd6bd34b6e38251f8c52";
 // ==========================================
 export const SESSION_HOURS = 8;
